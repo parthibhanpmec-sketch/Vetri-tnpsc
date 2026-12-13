@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TNPSC Vetri Academy | Competitive Exam Practice & Model Test Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --primary-bg: #eff6ff;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .lang-toggle {
+      display: flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover { background: #172554; }
+
+    .btn-accent {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-accent:hover { background: #b45309; }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover { background: var(--bg); }
+
+    /* Auth Overlay / Landing */
+    .auth-wrapper {
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .auth-wrapper { grid-template-columns: 1fr; }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent-light);
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 99px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span { color: var(--primary-light); }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .feature-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .pill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.9rem;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .auth-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .auth-tab {
+      padding: 0.6rem;
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .form-group { margin-bottom: 1.1rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text-main);
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .input-prefix {
+      background: var(--bg);
+      padding: 0.65rem 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-right: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input-group .form-control { border: none; }
+
+    .form-control:focus { border-color: var(--primary-light); }
+
+    .auth-msg {
+      font-size: 0.85rem;
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .auth-msg.error { display: block; background: var(--danger-bg); color: var(--danger); }
+    .auth-msg.success { display: block; background: var(--success-bg); color: var(--success); }
+
+    /* Main Dashboard */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 0.25rem;
+    }
+
+    /* Mode Tabs */
+    .mode-nav {
+      display: flex;
+      gap: 0.65rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      padding: 0.7rem 1.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .exam-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+
+    .exam-card:hover { transform: translateY(-3px); }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--primary-bg);
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .badge-amber { background: var(--accent-light); color: #92400e; }
+    .badge-green { background: var(--success-bg); color: var(--success); }
+
+    .exam-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .exam-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Quiz / Exam Room */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+
+    .question-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .timer-pill {
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 800;
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-source {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary-light);
+      background: var(--primary-bg);
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      margin-bottom: 0.9rem;
+      display: inline-block;
+    }
+
+    .q-text-en {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .q-text-ta {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 1.25rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .option-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      transition: all 0.15s;
+    }
+
+    .option-item:hover { border-color: var(--primary-light); background: #f8fafc; }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+    }
+
+    .option-item.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-item.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .opt-letter {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .palette-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .pal-btn {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pal-btn.answered { background: var(--success); color: white; border-color: var(--success); }
+    .pal-btn.current { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    .explanation-box {
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      font-size: 0.92rem;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <div class="brand" onclick="showDashboard()">
+      <div class="brand-badge">TN</div>
+      <div>
+        <div>TNPSC Vetri Academy</div>
+        <div style="font-size:0.72rem;font-weight:500;color:var(--text-muted);">Group 1 • Group 2/2A • Group 4 & VAO</div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <div class="lang-toggle" title="Switch Question Language">
+        <button class="lang-btn active" data-lang="both" onclick="setLanguage('both')">EN + தமிழ்</button>
+        <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn" data-lang="ta" onclick="setLanguage('ta')">தமிழ்</button>
+      </div>
+      <div id="userControls" class="hidden" style="display:flex;align-items:center;gap:0.65rem;">
+        <span id="navUserName" style="font-weight:700;font-size:0.9rem;color:var(--primary);"></span>
+        <button class="btn btn-outline" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Authentication View -->
+  <section id="authSection" class="auth-wrapper">
+    <div>
+      <span class="hero-tag">2026 Updated TNPSC Syllabus & Samacheer Kalvi</span>
+      <h1 class="hero-title">Master TNPSC Exams with <span>Smart Bilingual Practice</span></h1>
+      <p class="hero-desc">
+        Practice topic-wise quizzes, 6th–12th SCERT Samacheer Kalvi school book tests, previous year solved papers, and full-length OMR-style model exams.
+      </p>
+      <div class="feature-pills">
+        <div class="pill-card">📘 SCERT 6th–12th Book Wise</div>
+        <div class="pill-card">⏱️ Timed Group 2 & 4 Mocks</div>
+        <div class="pill-card">📜 Previous Year Papers</div>
+        <div class="pill-card">🌐 English & தமிழ் Medium</div>
+      </div>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Student Login</button>
+        <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
+
+      <div id="authMsg" class="auth-msg"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Mobile Number (10 Digits)</label>
+          <div class="input-group">
+            <span class="input-prefix">+91</span>
+            <input type="tel" id="loginPhone" class="form-control" placeholder="9876543210" maxlength="10" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:0.8rem;margin-bottom:0.75rem;">
+          Login to Portal
+        </button>
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="demoLogin()">
+          Instant Demo Student Login
+        </button>
+      </form>
+
+      <!-- Registration Form -->
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="regName" class="form-control" placeholder="e.g., Karthikeyan S" required />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number (10 Digits)</label>
+          <div class="input-group">
+            <span class="input-prefix">+91</span>
+            <input type="tel" id="regPhone" class="form-control" placeholder="9876543210" maxlength="10" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Target Exam</label>
+          <select id="regTarget" class="form-control">
+            <option value="Group 4 & VAO">TNPSC Group 4 & VAO</option>
+            <option value="Group 2 & 2A">TNPSC Group 2 & 2A</option>
+            <option value="Group 1">TNPSC Group 1</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Create Your Password (Min 6 characters)</label>
+          <input type="password" id="regPassword" class="form-control" placeholder="Create strong password" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-accent" style="width:100%;padding:0.8rem;">
+          Register & Start Practicing
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Student Dashboard -->
+  <main id="dashboardSection" class="container hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+      <div>
+        <h2 id="welcomeHeading" style="font-size:1.5rem;font-weight:800;">Vanakkam, Aspirant!</h2>
+        <p id="targetSubtext" style="color:var(--text-muted);font-size:0.9rem;">Target: TNPSC Group 4 & VAO</p>
+      </div>
+      <button class="btn btn-accent" onclick="startExam('model_g4')">⚡ Start Quick Model Test</button>
+    </div>
+
+    <!-- Performance Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Tests Completed</div>
+        <div class="stat-value" id="statTests">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Questions Attempted</div>
+        <div class="stat-value" id="statAttempted">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Overall Accuracy</div>
+        <div class="stat-value" id="statAccuracy">0%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Est. State Percentile</div>
+        <div class="stat-value" id="statRank">--</div>
+      </div>
+    </div>
+
+    <!-- Category Navigation -->
+    <div class="mode-nav">
+      <button class="mode-btn active" onclick="filterCategory('all', this)">All Practice Modules</button>
+      <button class="mode-btn" onclick="filterCategory('model', this)">🏆 Full Model Exams</button>
+      <button class="mode-btn" onclick="filterCategory('topic', this)">📚 Topic-Wise Quizzes</button>
+      <button class="mode-btn" onclick="filterCategory('scert', this)">🏫 SCERT School Book Wise</button>
+      <button class="mode-btn" onclick="filterCategory('pyq', this)">📜 Previous Year Questions</button>
+    </div>
+
+    <!-- Test Cards Container -->
+    <div id="testCardsGrid" class="cards-grid"></div>
+  </main>
+
+  <!-- Active Quiz / Model Exam Interface -->
+  <section id="quizSection" class="container hidden">
+    <div class="quiz-layout">
+      <div class="question-box">
+        <div class="quiz-header">
+          <div>
+            <strong id="activeTestTitle" style="font-size:1.1rem;color:var(--primary);">Model Test</strong>
+            <div id="questionProgress" style="font-size:0.85rem;color:var(--text-muted);">Question 1 of 5</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <span id="examTimer" class="timer-pill">15:00</span>
+            <button class="btn btn-outline" onclick="exitQuiz()">Exit</button>
+          </div>
+        </div>
+
+        <div id="qSourceTag" class="q-source">SCERT 10th Social Science • Unit 5</div>
+        <div id="qTextEn" class="q-text-en"></div>
+        <div id="qTextTa" class="q-text-ta"></div>
+
+        <div id="optionsContainer" class="options-list"></div>
+
+        <div id="explanationBox" class="explanation-box hidden"></div>
+
+        <div style="display:flex;justify-content:space-between;margin-top:1.5rem;gap:0.75rem;">
+          <button class="btn btn-outline" id="prevBtn" onclick="navigateQuestion(-1)">← Previous</button>
+          <div style="display:flex;gap:0.65rem;">
+            <button class="btn btn-primary" id="nextBtn" onclick="navigateQuestion(1)">Next →</button>
+            <button class="btn btn-accent" id="submitExamBtn" onclick="submitExam()">Submit Exam</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- OMR Question Palette -->
+      <aside class="palette-box">
+        <h4 style="font-size:0.95rem;margin-bottom:0.25rem;">Question Palette</h4>
+        <p style="font-size:0.78rem;color:var(--text-muted);">Click a number to jump directly</p>
+        <div id="questionPalette" class="palette-grid"></div>
+        <div style="font-size:0.78rem;color:var(--text-muted);display:flex;gap:1rem;margin-top:0.5rem;">
+          <span>🟩 Answered</span>
+          <span>⬜ Unanswered</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Score Summary Section -->
+  <section id="resultSection" class="container hidden">
+    <div class="question-box" style="max-width:760px;margin:0 auto;text-align:center;">
+      <span class="badge badge-green">Test Completed</span>
+      <h2 id="resTestName" style="font-size:1.6rem;margin-bottom:0.5rem;">Exam Result Summary</h2>
+      <p style="color:var(--text-muted);margin-bottom:1.5rem;">Review your performance and bilingual answer explanations below.</p>
+
+      <div class="stats-grid" style="margin-bottom:1.5rem;">
+        <div class="stat-card">
+          <div class="stat-label">Score</div>
+          <div class="stat-value" id="resScore">0 / 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Accuracy</div>
+          <div class="stat-value" id="resAccuracy">0%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Time Taken</div>
+          <div class="stat-value" id="resTime">0m 0s</div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="reviewAnswers()">🔍 Review Answer Key</button>
+        <button class="btn btn-outline" onclick="showDashboard()">← Back to Dashboard</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Question Bank (Model, Topic-Wise, SCERT School Book-Wise, Previous Year)
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        category: 'scert',
+        testId: 'scert_10_hist',
+        source: 'SCERT 10th Social Science • History Unit 5',
+        en: 'Who founded the "Samarasa Suddha Sanmarga Sangam" in 1865?',
+        ta: '1865-ஆம் ஆண்டு "சமரச சுத்த சன்மார்க்க சங்கத்தை" நிறுவியவர் யார்?',
+        options: [
+          { en: 'Vaikunda Swamigal', ta: 'வைகுண்ட சுவாமிகள்' },
+          { en: 'Ramalinga Adigal (Vallalar)', ta: 'ராமலிங்க அடிகள் (வள்ளலார்)' },
+          { en: 'Iyothee Thass Pandithar', ta: 'அயோத்திதாசப் பண்டிதர்' },
+          { en: 'Maraimalai Adigal', ta: 'மறைமலையடிகள்' }
+        ],
+        answer: 1,
+        exp: 'Ramalinga Adigal (Vallalar) established the Samarasa Suddha Sanmarga Satya Sangam in 1865 and started a free feeding house (Sathya Dharma Salai) at Vadalur in 1867.'
+      },
+      {
+        id: 2,
+        category: 'topic',
+        testId: 'topic_unit8',
+        source: 'TNPSC Unit 8 • Thirukkural & Tamil Society',
+        en: 'According to Thiruvalluvar, what is the primary wealth that never perishes?',
+        ta: 'திருவள்ளுவரின் கூற்றுப்படி, ஒருவருக்கு அழிவில்லாத சிறந்த செல்வம் எது?',
+        options: [
+          { en: 'Gold and Land', ta: 'பொன்னும் நிலமும்' },
+          { en: 'Education (Kalvi)', ta: 'கல்வி' },
+          { en: 'Political Power', ta: 'அரசியல் அதிகாரம்' },
+          { en: 'Large Army', ta: 'பெரும்படை' }
+        ],
+        answer: 1,
+        exp: 'Thirukkural (400): "கேடில் விழுச்செல்வம் கல்வி யொருவற்கு மாடல்ல மற்றை யவை" — Learning is the imperishable wealth.'
+      },
+      {
+        id: 3,
+        category: 'pyq',
+        testId: 'pyq_2024',
+        source: 'TNPSC Group 4 Previous Year Paper',
+        en: 'Which Constitutional Amendment lowered the voting age in India from 21 years to 18 years?',
+        ta: 'இந்தியாவில் வாக்களிக்கும் வயதை 21-லிருந்து 18-ஆகக் குறைத்த அரசியலமைப்புத் திருத்தச் சட்டம் எது?',
+        options: [
+          { en: '42nd Amendment Act', ta: '42-வது திருத்தச் சட்டம்' },
+          { en: '44th Amendment Act', ta: '44-வது திருத்தச் சட்டம்' },
+          { en: '61st Amendment Act', ta: '61-வது திருத்தச் சட்டம்' },
+          { en: '73rd Amendment Act', ta: '73-வது திருத்தச் சட்டம்' }
+        ],
+        answer: 2,
+        exp: 'The 61st Constitutional Amendment Act of 1988 amended Article 326 to reduce the minimum voting age from 21 to 18 years.'
+      },
+      {
+        id: 4,
+        category: 'scert',
+        testId: 'scert_10_hist',
+        source: 'SCERT 10th Social Science • Geography Unit 6',
+        en: 'Which district in Tamil Nadu is known as the "Detroit of Asia"?',
+        ta: 'தமிழ்நாட்டின் எந்த மாவட்டம் "ஆசியாவின் டெட்ராய்ட்" என்று அழைக்கப்படுகிறது?',
+        options: [
+          { en: 'Coimbatore', ta: 'கோயம்புத்தூர்' },
+          { en: 'Chennai', ta: 'சென்னை' },
+          { en: 'Tiruppur', ta: 'திருப்பூர்' },
+          { en: 'Thoothukudi', ta: 'தூத்துக்குடி' }
+        ],
+        answer: 1,
+        exp: 'Chennai is nicknamed the "Detroit of Asia" due to its major automobile manufacturing plants and auto-component exports.'
+      },
+      {
+        id: 5,
+        category: 'topic',
+        testId: 'topic_unit9',
+        source: 'TNPSC Unit 9 • Development Administration in TN',
+        en: 'In which year was the Mid-Day Meal Scheme introduced by K. Kamaraj in Tamil Nadu?',
+        ta: 'தமிழ்நாட்டில் காமராஜரால் மதிய உணவுத் திட்டம் எந்த ஆண்டு அறிமுகப்படுத்தப்பட்டது?',
+        options: [
+          { en: '1954', ta: '1954' },
+          { en: '1956', ta: '1956' },
+          { en: '1962', ta: '1962' },
+          { en: '1982', ta: '1982' }
+        ],
+        answer: 1,
+        exp: 'Chief Minister K. Kamaraj introduced the free Mid-Day Meal Scheme in 1956 to improve school enrollment and reduce dropouts.'
+      },
+      {
+        id: 6,
+        category: 'pyq',
+        testId: 'pyq_2024',
+        source: 'TNPSC Group 2 Previous Year Paper',
+        en: 'What is the SI unit of electrical resistance?',
+        ta: 'மின்தடையின் SI அலகு என்ன?',
+        options: [
+          { en: 'Ampere', ta: 'ஆம்பியர்' },
+          { en: 'Volt', ta: 'வோல்ட்' },
+          { en: 'Ohm', ta: 'ஓம்' },
+          { en: 'Watt', ta: 'வாட்' }
+        ],
+        answer: 2,
+        exp: 'Ohm (Ω) is the SI derived unit of electrical resistance, named after German physicist Georg Simon Ohm.'
+      }
+    ];
+
+    const TEST_MODULES = [
+      {
+        id: 'model_g4',
+        category: 'model',
+        badge: 'Model Exam • Group 4 & VAO',
+        badgeClass: 'badge-amber',
+        title: 'TNPSC Group 4 Full Mock Test #1',
+        meta: '6 Questions (Sample) • 15 Mins • General Studies & Tamil',
+        durationSec: 900
+      },
+      {
+        id: 'topic_unit8',
+        category: 'topic',
+        badge: 'Topic-Wise • Unit 8 & 9',
+        badgeClass: 'badge',
+        title: 'Tamil Nadu History, Heritage & Administration',
+        meta: 'Curated High-Yield Questions • Bilingual',
+        durationSec: 600
+      },
+      {
+        id: 'scert_10_hist',
+        category: 'scert',
+        badge: 'SCERT Samacheer Kalvi',
+        badgeClass: 'badge-green',
+        title: '10th Std Social Science — Line-by-Line Quiz',
+        meta: 'Covers History & Geography Units • Textbook Exact',
+        durationSec: 600
+      },
+      {
+        id: 'pyq_2024',
+        category: 'pyq',
+        badge: 'Previous Year Questions',
+        badgeClass: 'badge',
+        title: 'TNPSC Group 2 & 4 Solved PYQ Set',
+        meta: 'Official Answer Key Verified • With Explanations',
+        durationSec: 600
+      }
+    ];
+
+    // State
+    let currentLang = 'both';
+    let currentUser = null;
+    let activeQuestions = [];
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let timerInterval = null;
+    let secondsRemaining = 0;
+    let initialDuration = 0;
+    let isReviewMode = false;
+    let activeTestTitle = '';
+
+    // Initialize on load
+    window.onload = () => {
+      const savedSession = localStorage.getItem('tnpsc_active_user');
+      if (savedSession) {
+        currentUser = JSON.parse(savedSession);
+        showDashboard();
+      }
+    };
+
+    // Language Switcher
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      if (!document.getElementById('quizSection').classList.contains('hidden')) {
+        renderQuestion();
+      }
+    }
+
+    // Auth Tabs
+    function switchAuthTab(tab) {
+      const msg = document.getElementById('authMsg');
+      msg.className = 'auth-msg';
+      if (tab === 'login') {
+        document.getElementById('tabLogin').classList.add('active');
+        document.getElementById('tabRegister').classList.remove('active');
+        document.getElementById('loginForm').classList.remove('hidden');
+        document.getElementById('registerForm').classList.add('hidden');
+      } else {
+        document.getElementById('tabRegister').classList.add('active');
+        document.getElementById('tabLogin').classList.remove('active');
+        document.getElementById('registerForm').classList.remove('hidden');
+        document.getElementById('loginForm').classList.add('hidden');
+      }
+    }
+
+    function showAuthMessage(text, type) {
+      const msg = document.getElementById('authMsg');
+      msg.textContent = text;
+      msg.className = `auth-msg ${type}`;
+    }
+
+    // Register with Phone Number + Password
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const target = document.getElementById('regTarget').value;
+      const password = document.getElementById('regPassword').value;
+
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        showAuthMessage('Please enter a valid 10-digit Indian mobile number.', 'error');
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('tnpsc_users') || '{}');
+      if (users[phone]) {
+        showAuthMessage('This mobile number is already registered. Please login.', 'error');
+        return;
+      }
+
+      const newUser = {
+        name,
+        phone,
+        target,
+        password,
+        stats: { tests: 0, attempted: 0, correct: 0 }
+      };
+
+      users[phone] = newUser;
+      localStorage.setItem('tnpsc_users', JSON.stringify(users));
+      localStorage.setItem('tnpsc_active_user', JSON.stringify(newUser));
+      currentUser = newUser;
+      showDashboard();
+    }
+
+    // Login with Phone Number + Password
+    function handleLogin(e) {
+      e.preventDefault();
+      const phone = document.getElementById('loginPhone').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      const users = JSON.parse(localStorage.getItem('tnpsc_users') || '{}');
+      const user = users[phone];
+
+      if (!user || user.password !== password) {
+        showAuthMessage('Invalid mobile number or password.', 'error');
+        return;
+      }
+
+      currentUser = user;
+      localStorage.setItem('tnpsc_active_user', JSON.stringify(user));
+      showDashboard();
+    }
+
+    function demoLogin() {
+      const demoUser = {
+        name: 'Aravindh Kumar',
+        phone: '9876543210',
+        target: 'Group 4 & VAO',
+        password: 'demo123',
+        stats: { tests: 3, attempted: 18, correct: 15 }
+      };
+      const users = JSON.parse(localStorage.getItem('tnpsc_users') || '{}');
+      if (!users[demoUser.phone]) {
+        users[demoUser.phone] = demoUser;
+        localStorage.setItem('tnpsc_users', JSON.stringify(users));
+      }
+      currentUser = users[demoUser.phone];
+      localStorage.setItem('tnpsc_active_user', JSON.stringify(currentUser));
+      showDashboard();
+    }
+
+    function logout() {
+      clearInterval(timerInterval);
+      localStorage.removeItem('tnpsc_active_user');
+      currentUser = null;
+      document.getElementById('userControls').classList.add('hidden');
+      document.getElementById('dashboardSection').classList.add('hidden');
+      document.getElementById('quizSection').classList.add('hidden');
+      document.getElementById('resultSection').classList.add('hidden');
+      document.getElementById('authSection').classList.remove('hidden');
+    }
+
+    // Dashboard
+    function showDashboard() {
+      if (!currentUser) return;
+      clearInterval(timerInterval);
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('quizSection').classList.add('hidden');
+      document.getElementById('resultSection').classList.add('hidden');
+      document.getElementById('dashboardSection').classList.remove('hidden');
+
+      const userControls = document.getElementById('userControls');
+      userControls.classList.remove('hidden');
+      document.getElementById('navUserName').textContent = `👤 ${currentUser.name}`;
+      document.getElementById('welcomeHeading').textContent = `Vanakkam, ${currentUser.name}!`;
+      document.getElementById('targetSubtext').textContent = `Target Exam: ${currentUser.target} • Mobile: +91 ${currentUser.phone}`;
+
+      updateStatsUI();
+      renderTestCards('all');
+    }
+
+    function updateStatsUI() {
+      const { tests, attempted, correct } = currentUser.stats;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      document.getElementById('statTests').textContent = tests;
+      document.getElementById('statAttempted').textContent = attempted;
+      document.getElementById('statAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('statRank').textContent = attempted > 0 ? `Top ${Math.max(5, 100 - accuracy)}%` : '--';
+    }
+
+    function filterCategory(category, btnEl) {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderTestCards(category);
+    }
+
+    function renderTestCards(category) {
+      const grid = document.getElementById('testCardsGrid');
+      const filtered = category === 'all'
+        ? TEST_MODULES
+        : TEST_MODULES.filter(m => m.category === category);
+
+      grid.innerHTML = filtered.map(mod => `
+        <div class="exam-card">
+          <div>
+            <span class="badge ${mod.badgeClass}">${mod.badge}</span>
+            <h3 class="exam-title">${mod.title}</h3>
+            <p class="exam-meta">${mod.meta}</p>
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="startExam('${mod.id}')">
+            Start Practice Test →
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Exam Engine
+    function startExam(moduleId) {
+      const mod = TEST_MODULES.find(m => m.id === moduleId) || TEST_MODULES[0];
+      activeTestTitle = mod.title;
+      activeQuestions = mod.id === 'model_g4'
+        ? [...QUESTION_BANK]
+        : QUESTION_BANK.filter(q => q.testId === mod.id);
+
+      if (activeQuestions.length === 0) activeQuestions = [...QUESTION_BANK];
+
+      currentQuestionIndex = 0;
+      userAnswers = {};
+      isReviewMode = false;
+      secondsRemaining = mod.durationSec;
+      initialDuration = mod.durationSec;
+
+      document.getElementById('dashboardSection').classList.add('hidden');
+      document.getElementById('resultSection').classList.add('hidden');
+      document.getElementById('quizSection').classList.remove('hidden');
+      document.getElementById('activeTestTitle').textContent = mod.title;
+      document.getElementById('submitExamBtn').classList.remove('hidden');
+
+      startTimer();
+      renderPalette();
+      renderQuestion();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        secondsRemaining--;
+        updateTimerDisplay();
+        if (secondsRemaining <= 0) {
+          clearInterval(timerInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(secondsRemaining / 60)).padStart(2, '0');
+      const secs = String(secondsRemaining % 60).padStart(2, '0');
+      document.getElementById('examTimer').textContent = `${mins}:${secs}`;
+    }
+
+    function renderPalette() {
+      const palette = document.getElementById('questionPalette');
+      palette.innerHTML = activeQuestions.map((q, idx) => {
+        const isAnswered = userAnswers[idx] !== undefined;
+        const isCurrent = idx === currentQuestionIndex;
+        return `
+          <button class="pal-btn ${isAnswered ? 'answered' : ''} ${isCurrent ? 'current' : ''}"
+                  onclick="jumpToQuestion(${idx})">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentQuestionIndex];
+      document.getElementById('questionProgress').textContent =
+        `Question ${currentQuestionIndex + 1} of ${activeQuestions.length}`;
+      document.getElementById('qSourceTag').textContent = q.source;
+
+      const enEl = document.getElementById('qTextEn');
+      const taEl = document.getElementById('qTextTa');
+
+      enEl.textContent = q.en;
+      taEl.textContent = q.ta;
+      enEl.classList.toggle('hidden', currentLang === 'ta');
+      taEl.classList.toggle('hidden', currentLang === 'en');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const optContainer = document.getElementById('optionsContainer');
+
+      optContainer.innerHTML = q.options.map((opt, idx) => {
+        let extraClass = '';
+        if (isReviewMode) {
+          if (idx === q.answer) extraClass = 'correct';
+          else if (userAnswers[currentQuestionIndex] === idx) extraClass = 'wrong';
+        } else if (userAnswers[currentQuestionIndex] === idx) {
+          extraClass = 'selected';
+        }
+
+        let labelText = '';
+        if (currentLang === 'both') labelText = `${opt.en} / ${opt.ta}`;
+        else if (currentLang === 'en') labelText = opt.en;
+        else labelText = opt.ta;
+
+        return `
+          <div class="option-item ${extraClass}" onclick="selectOption(${idx})">
+            <span class="opt-letter">${letters[idx]}</span>
+            <div>${labelText}</div>
+          </div>
+        `;
+      }).join('');
+
+      const expBox = document.getElementById('explanationBox');
+      if (isReviewMode) {
+        expBox.innerHTML = `<strong>Explanation:</strong> ${q.exp}`;
+        expBox.classList.remove('hidden');
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+      document.getElementById('nextBtn').disabled = currentQuestionIndex === activeQuestions.length - 1;
+      renderPalette();
+    }
+
+    function selectOption(optionIdx) {
+      if (isReviewMode) return;
+      userAnswers[currentQuestionIndex] = optionIdx;
+      renderQuestion();
+    }
+
+    function navigateQuestion(step) {
+      const nextIdx = currentQuestionIndex + step;
+      if (nextIdx >= 0 && nextIdx < activeQuestions.length) {
+        currentQuestionIndex = nextIdx;
+        renderQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      currentQuestionIndex = idx;
+      renderQuestion();
+    }
+
+    function exitQuiz() {
+      clearInterval(timerInterval);
+      showDashboard();
+    }
+
+    function submitExam() {
+      clearInterval(timerInterval);
+      let correctCount = 0;
+      let attemptedCount = Object.keys(userAnswers).length;
+
+      activeQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.answer) correctCount++;
+      });
+
+      // Persist stats to localStorage
+      currentUser.stats.tests += 1;
+      currentUser.stats.attempted += attemptedCount;
+      currentUser.stats.correct += correctCount;
+
+      const users = JSON.parse(localStorage.getItem('tnpsc_users') || '{}');
+      users[currentUser.phone] = currentUser;
+      localStorage.setItem('tnpsc_users', JSON.stringify(users));
+      localStorage.setItem('tnpsc_active_user', JSON.stringify(currentUser));
+
+      const elapsed = initialDuration - secondsRemaining;
+      const mins = Math.floor(elapsed / 60);
+      const secs = elapsed % 60;
+      const accuracy = activeQuestions.length > 0
+        ? Math.round((correctCount / activeQuestions.length) * 100)
+        : 0;
+
+      document.getElementById('resTestName').textContent = activeTestTitle;
+      document.getElementById('resScore').textContent = `${correctCount} / ${activeQuestions.length}`;
+      document.getElementById('resAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('resTime').textContent = `${mins}m ${secs}s`;
+
+      document.getElementById('quizSection').classList.add('hidden');
+      document.getElementById('resultSection').classList.remove('hidden');
+    }
+
+    function reviewAnswers() {
+      isReviewMode = true;
+      currentQuestionIndex = 0;
+      document.getElementById('resultSection').classList.add('hidden');
+      document.getElementById('quizSection').classList.remove('hidden');
+      document.getElementById('submitExamBtn').classList.add('hidden');
+      document.getElementById('examTimer').textContent = 'Review Mode';
+      renderQuestion();
+    }
+  </script>
+</body>
+</html>

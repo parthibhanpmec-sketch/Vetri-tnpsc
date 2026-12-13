@@ -1,0 +1,4 @@
+tnpsc-vetri-academy/
+├── index.html       # Complete application code (HTML, CSS, JS)
+├── vercel.json      # Vercel routing & security headers configuration
+└── README.md        # Project documentation
