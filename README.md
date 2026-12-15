@@ -1,2 +1,2 @@
-# Vetri-tnpsc
+# MASTER TNPSC 
 Tnpsc 
